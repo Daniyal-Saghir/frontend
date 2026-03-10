@@ -4,7 +4,8 @@ import { useDispatch, useSelector } from 'react-redux';
 import { saveShippingAddress } from '@/redux/slices/cartSlice';
 import CheckoutSteps from '@/components/CheckoutSteps';
 import { motion } from 'framer-motion';
-import { MapPin, City, Flag, Mail } from 'lucide-react';
+import { MapPin, Building2, Globe, Send, ArrowRight, ShieldCheck } from 'lucide-react';
+import { Button } from '@/components/ui/button';
 
 const ShippingPage = () => {
   const cart = useSelector((state) => state.cart);
@@ -25,99 +26,149 @@ const ShippingPage = () => {
   };
 
   return (
-    <div className="max-w-4xl mx-auto space-y-8">
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-12">
       <CheckoutSteps step1 step2 />
       
-      <motion.div
-        initial={{ opacity: 0, scale: 0.98 }}
-        animate={{ opacity: 1, scale: 1 }}
-        className="max-w-lg mx-auto p-8 bg-card rounded-2xl border shadow-lg space-y-6"
-      >
-        <div className="text-center space-y-2">
-          <h1 className="text-2xl font-bold tracking-tight">Shipping Details</h1>
-          <p className="text-sm text-muted-foreground">Tell us where to send your order</p>
-        </div>
-
-        <form onSubmit={submitHandler} className="space-y-4">
-          <div className="space-y-2">
-            <label className="text-sm font-medium leading-none">Address</label>
-            <div className="relative">
-              <MapPin className="absolute left-3 top-3 h-4 w-4 text-muted-foreground" />
-              <input
-                type="text"
-                required
-                className="flex h-10 w-full rounded-md border border-input bg-background px-10 py-2 text-sm outline-none focus:ring-2 focus:ring-primary"
-                placeholder="Street address"
-                value={address}
-                onChange={(e) => setAddress(e.target.value)}
-              />
+      <div className="max-w-5xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+        {/* Visual/Context Sidebar */}
+        <motion.div
+            initial={{ opacity: 0, x: -20 }}
+            animate={{ opacity: 1, x: 0 }}
+            className="hidden lg:flex flex-col space-y-8"
+        >
+            <div className="space-y-4">
+                <h1 className="text-5xl font-black tracking-tighter leading-tight">Where should we <br/><span className="text-primary italic">deliver?</span></h1>
+                <p className="text-lg text-muted-foreground leading-relaxed">
+                    Provide your destination details to continue. We offer priority global shipping to ensure your tech arrives safely and swiftly.
+                </p>
             </div>
-          </div>
 
-          <div className="space-y-2">
-            <label className="text-sm font-medium leading-none">City</label>
-            <div className="relative">
-              <div className="absolute left-3 top-3"><Box className="h-4 w-4 text-muted-foreground" /></div>
-              <input
-                type="text"
-                required
-                className="flex h-10 w-full rounded-md border border-input bg-background px-10 py-2 text-sm outline-none focus:ring-2 focus:ring-primary"
-                placeholder="City name"
-                value={city}
-                onChange={(e) => setCity(e.target.value)}
-              />
+            <div className="grid grid-cols-1 gap-4 pt-8">
+                <div className="flex items-center gap-4 p-5 rounded-3xl bg-muted/30 border border-border/50">
+                    <div className="p-3 bg-primary/10 text-primary rounded-2xl">
+                        <Truck className="h-6 w-6" />
+                    </div>
+                    <div className="flex flex-col">
+                        <span className="text-sm font-bold uppercase">Priority Network</span>
+                        <span className="text-xs text-muted-foreground">Standard 3-5 day international transit</span>
+                    </div>
+                </div>
+                <div className="flex items-center gap-4 p-5 rounded-3xl bg-muted/30 border border-border/50">
+                    <div className="p-3 bg-emerald-500/10 text-emerald-600 rounded-2xl">
+                        <ShieldCheck className="h-6 w-6" />
+                    </div>
+                    <div className="flex flex-col">
+                        <span className="text-sm font-bold uppercase">Safe Arrival</span>
+                        <span className="text-xs text-muted-foreground">Fully insured and trackable delivery</span>
+                    </div>
+                </div>
             </div>
-          </div>
+        </motion.div>
 
-          <div className="grid grid-cols-2 gap-4">
-            <div className="space-y-2">
-              <label className="text-sm font-medium leading-none">Postal Code</label>
-              <input
-                type="text"
-                required
-                className="flex h-10 w-full rounded-md border border-input bg-background px-4 py-2 text-sm outline-none focus:ring-2 focus:ring-primary"
-                placeholder="12345"
-                value={postalCode}
-                onChange={(e) => setPostalCode(e.target.value)}
-              />
-            </div>
-            <div className="space-y-2">
-              <label className="text-sm font-medium leading-none">Country</label>
-              <input
-                type="text"
-                required
-                className="flex h-10 w-full rounded-md border border-input bg-background px-4 py-2 text-sm outline-none focus:ring-2 focus:ring-primary"
-                placeholder="Country"
-                value={country}
-                onChange={(e) => setCountry(e.target.value)}
-              />
-            </div>
-          </div>
+        {/* Form Container */}
+        <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            className="bg-card rounded-[2.5rem] border border-border/50 shadow-2xl p-10 space-y-10 relative overflow-hidden"
+        >
+            {/* Background Accent */}
+             <div className="absolute -top-12 -right-12 h-32 w-32 rounded-full bg-primary/5 blur-3xl" />
+             
+             <div className="space-y-2 relative z-10 text-center lg:text-left">
+                <h2 className="text-2xl font-black tracking-tight">Shipping Address</h2>
+                <p className="text-xs font-bold uppercase tracking-widest text-muted-foreground">Destination Profile</p>
+             </div>
 
-          <button
-            type="submit"
-            className="w-full h-12 bg-primary text-primary-foreground font-bold rounded-xl hover:bg-primary/90 transition-all flex items-center justify-center space-x-2"
-          >
-            <span>Continue to Payment</span>
-            <ArrowRight className="w-4 h-4" />
-          </button>
-        </form>
-      </motion.div>
+            <form onSubmit={submitHandler} className="space-y-8 relative z-10">
+              <div className="space-y-6">
+                <div className="space-y-3">
+                    <label className="text-[10px] font-black uppercase tracking-widest text-muted-foreground ml-1">Street Address</label>
+                    <div className="relative group">
+                        <MapPin className="absolute left-4 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground/40 group-focus-within:text-primary transition-colors" />
+                        <input
+                            type="text"
+                            required
+                            placeholder="Unit, Floor, Building, Street..."
+                            className="w-full bg-muted/40 border border-border rounded-2xl px-12 py-4 outline-none focus:ring-4 focus:ring-primary/5 focus:border-primary focus:bg-background transition-all text-sm font-bold"
+                            value={address}
+                            onChange={(e) => setAddress(e.target.value)}
+                        />
+                    </div>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                    <div className="space-y-3">
+                        <label className="text-[10px] font-black uppercase tracking-widest text-muted-foreground ml-1">City / Region</label>
+                        <div className="relative group">
+                            <Building2 className="absolute left-4 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground/40 group-focus-within:text-primary transition-colors" />
+                            <input
+                                type="text"
+                                required
+                                placeholder="City"
+                                className="w-full bg-muted/40 border border-border rounded-2xl px-12 py-4 outline-none focus:ring-4 focus:ring-primary/5 focus:border-primary focus:bg-background transition-all text-sm font-bold"
+                                value={city}
+                                onChange={(e) => setCity(e.target.value)}
+                            />
+                        </div>
+                    </div>
+                    <div className="space-y-3">
+                        <label className="text-[10px] font-black uppercase tracking-widest text-muted-foreground ml-1">Postal Code</label>
+                        <div className="relative group">
+                            <Send className="absolute left-4 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground/40 group-focus-within:text-primary transition-colors" />
+                            <input
+                                type="text"
+                                required
+                                placeholder="Zip"
+                                className="w-full bg-muted/40 border border-border rounded-2xl px-12 py-4 outline-none focus:ring-4 focus:ring-primary/5 focus:border-primary focus:bg-background transition-all text-sm font-bold"
+                                value={postalCode}
+                                onChange={(e) => setPostalCode(e.target.value)}
+                            />
+                        </div>
+                    </div>
+                </div>
+
+                <div className="space-y-3">
+                    <label className="text-[10px] font-black uppercase tracking-widest text-muted-foreground ml-1">Country</label>
+                    <div className="relative group">
+                        <Globe className="absolute left-4 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground/40 group-focus-within:text-primary transition-colors" />
+                        <input
+                            type="text"
+                            required
+                            placeholder="Country"
+                            className="w-full bg-muted/40 border border-border rounded-2xl px-12 py-4 outline-none focus:ring-4 focus:ring-primary/5 focus:border-primary focus:bg-background transition-all text-sm font-bold"
+                            value={country}
+                            onChange={(e) => setCountry(e.target.value)}
+                        />
+                    </div>
+                </div>
+              </div>
+
+              <Button
+                type="submit"
+                className="w-full py-8 rounded-2xl font-black text-base shadow-xl active:scale-95 transition-all flex items-center justify-center gap-3 group"
+              >
+                Save & Continue
+                <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
+              </Button>
+            </form>
+        </motion.div>
+      </div>
+
+      {/* Mobile-only Context Info */}
+      <div className="lg:hidden grid grid-cols-1 gap-4 pt-4">
+            <div className="flex items-center gap-4 p-5 rounded-3xl bg-muted/30 border border-border/50">
+                <Truck className="h-5 w-5 text-primary" />
+                <span className="text-xs font-bold uppercase tracking-widest opacity-60">Global Priority Shipping Available</span>
+            </div>
+      </div>
     </div>
   );
 };
 
-// Simple Box icon component since it wasn't imported correctly in the thought
-const Box = ({ className }) => (
+// Internal mini-truck icon since lucide might not have all variations
+const Truck = ({ className }) => (
     <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}>
-        <path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/>
-        <path d="m3.3 7 8.7 5 8.7-5"/>
-        <path d="M12 22V12"/>
-    </svg>
-);
-const ArrowRight = ({ className }) => (
-    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}>
-        <path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>
+        <path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><circle cx="7" cy="18" r="2"/><path d="M9 18h5"/><path d="M16 18h3a1 1 0 0 0 1-1v-4.34a1 1 0 0 0-.29-.71l-2.66-2.65A1 1 0 0 0 16.34 9H14"/><circle cx="18" cy="18" r="2"/>
     </svg>
 );
 

@@ -5,9 +5,12 @@ const PRODUCTS_URL = '/api/v1/products';
 export const productsApiSlice = apiSlice.injectEndpoints({
   endpoints: (builder) => ({
     getProducts: builder.query({
-      query: (keyword) => ({
+      query: (args = {}) => ({
         url: PRODUCTS_URL,
-        params: { keyword },
+        params: { 
+          keyword: args.keyword, 
+          category: args.category 
+        },
       }),
       keepUnusedDataFor: 5,
       providesTags: ['Product'],
